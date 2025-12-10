@@ -1,0 +1,12 @@
+services:
+  sso-server:
+    build: .
+    image: sso-server:latest
+    container_name: sso-server
+    restart: unless-stopped
+    ports:
+      - 7002:7002
+    working_dir: /app
+    environment:
+      - NODE_ENV=production
+    command: ['pnpm', 'start']
